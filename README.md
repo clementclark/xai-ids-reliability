@@ -1,203 +1,165 @@
-# How reliable are SHAP and LIME explanations for intrusion detection?
+# How Reliable Are SHAP and LIME Explanations for Network Intrusion Detection?
 
-Code for the paper *"How Reliable Are SHAP and LIME Explanations for Network Intrusion Detection?
-Stability, Faithfulness and Manipulability"*. It trains three detectors (Random Forest, XGBoost, MLP)
-on CIC-IDS2017, CSE-CIC-IDS2018 and UNSW-NB15, explains true-positive alerts with TreeSHAP,
-KernelSHAP and LIME, and measures:
+**Stability, Faithfulness and Manipulability**
 
-| Paper section | What is measured | Output table |
-| --- | --- | --- |
-| RQ1 stability | explainer-seed repeats, small input jitter, model retraining, explainer agreement | Tables 3, 3b, 4 |
-| RQ2 faithfulness | deletion curves vs random order, comprehensiveness, sufficiency, faithfulness correlation | Table 5, Fig. 1 |
-| RQ3 manipulability | scaffolding attack (dishonest detector) and explanation-shifting traffic manipulation | Tables 6, 7, Fig. 3 |
+[Clement Amisi Fataki](https://clementclark.github.io) and Pierre Kasengedia Motumbe
+· University of Kinshasa and CICRA (Congolese Institute for Cybersecurity Research and Advisory)
 
-Everything runs on an ordinary laptop or desktop: **no GPU needed**, 8 GB RAM is enough
-(16 GB recommended), about 15 GB of free disk for the three datasets.
+![Python 3.11 | 3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB)
+![No GPU needed](https://img.shields.io/badge/GPU-not%20needed-success)
+![Status: under review](https://img.shields.io/badge/paper-under%20review%20(Computers%20%26%20Security)-orange)
+
+[Paper page](https://clementclark.github.io/publications/shap-lime-nids-reliability/) ·
+arXiv (coming soon) ·
+[Detailed setup guide](docs/SETUP.md) ·
+[Cite](#citation)
 
 ---
 
-## Step-by-step guide (Windows 10/11; Linux/macOS notes at the end)
+## Overview
 
-### Step 1. Install Python 3.11
+Security analysts increasingly see a SHAP or LIME explanation next to each intrusion alert. This repository
+audits whether those explanations can be trusted. It trains three detectors (**Random Forest, XGBoost, MLP**)
+on three flow-based benchmarks (**CIC-IDS2017, CSE-CIC-IDS2018, UNSW-NB15**), explains true-positive alerts
+with **TreeSHAP, KernelSHAP and LIME**, and measures:
 
-1. Download **Python 3.11** (64-bit) from <https://www.python.org/downloads/windows/>.
-   Python 3.11 or 3.12 is the safest choice: every library here ships ready-made wheels for them.
-2. In the installer, tick **"Add python.exe to PATH"**, then click *Install Now*.
-3. Open **PowerShell** (Start menu, type `powershell`) and check:
+| Research question | What is measured | Output |
+| --- | --- | --- |
+| **RQ1 Stability** | explainer-seed repeats, small input jitter, model retraining, SHAP–LIME agreement | Tables 3, 3b, 4 · Fig. 2 |
+| **RQ2 Faithfulness** | deletion curves against a random order, comprehensiveness, sufficiency, faithfulness correlation | Table 5 · Fig. 1 |
+| **RQ3 Manipulability** | *scaffolding* (a dishonest detector hides its real features) and *explanation shifting* (an attacker's increase-only traffic changes) | Tables 6, 7 · Fig. 3 |
 
-   ```powershell
-   py -3.11 --version
-   ```
+## Key findings
 
-   It should print `Python 3.11.x`.
+- **Unstable.** LIME's top-5 features change between two random seeds on **87–100%** of alerts.
+- **Inconsistent.** SHAP and LIME agree poorly on the same alerts (top-5 Jaccard **0.12–0.47**).
+- **Unfaithful.** LIME is the least faithful explainer in **all nine** detector–dataset pairs.
+- **Hideable.** A scaffolded detector keeps exactly the original macro-F1 while its hidden features reach the
+  top-3 of at most **1%** of LIME and **64%** of KernelSHAP explanations.
+- **Steerable.** Bounded, increase-only changes to the attacker's own traffic shift the TreeSHAP explanation
+  of up to **47%** of still-detected XGBoost alerts.
 
-### Step 2. Put the project on your computer
+<p align="center">
+  <img src="docs/fig_deletion_curves.png" width="820" alt="Deletion curves for nine detector and dataset pairs">
+  <br><sub><b>Figure 1.</b> Deletion curves: P(attack) as the highest-attributed features are replaced by the benign
+  median, against a random order (dashed). Lower is more faithful.</sub>
+</p>
 
-Unzip `xai-ids-reliability.zip` into a folder without spaces, for example
-`C:\Users\<you>\PythonProjects\xai-ids-reliability`, then:
+## Quick start
+
+Python 3.11 or 3.12, any laptop (8 GB RAM is enough, 16 GB recommended), no GPU.
+
+**Windows (PowerShell)**
 
 ```powershell
-cd $HOME\PythonProjects\xai-ids-reliability
-```
-
-(If you use PyCharm or VS Code, open this folder as a project; the commands below work in their terminal too.)
-
-### Step 3. Create a virtual environment and install the libraries (about 5 minutes)
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+git clone https://github.com/clementclark/xai-ids-reliability.git
+cd xai-ids-reliability
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1          # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 pip install -r requirements.txt
-```
 
-If PowerShell refuses to run `Activate.ps1` ("running scripts is disabled"), run this once and retry:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
-
-Your prompt now starts with `(.venv)`. **Activate the environment again every time you open a new
-terminal** (`.\.venv\Scripts\Activate.ps1`).
-
-### Step 4. Smoke test on synthetic data (1-2 minutes, no download)
-
-```powershell
+# 1-2 minute smoke test on synthetic data, no download needed
 python src/run.py --dataset synthetic --profile smoke --out results_smoke
 python src/make_report.py --results results_smoke
 ```
 
-You should see log lines such as `[rf] TreeSHAP: stability {...}` and finally
-`Wrote tables and figures to results_smoke\report`. Open `results_smoke\report\tables.md` to see the
-table format. If this works, your installation is correct.
+**Linux / macOS**
 
-### Step 5. Download the datasets
+```bash
+git clone https://github.com/clementclark/xai-ids-reliability.git
+cd xai-ids-reliability
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
 
-Create this folder layout inside the project (the loaders search sub-folders, so extra nesting is fine):
-
-```
-data\
-  cic-ids2017\        <- the 8 CSV files from MachineLearningCSV.zip
-  cse-cic-ids2018\    <- the *_TrafficForML_CICFlowMeter.csv files
-  unsw-nb15\          <- UNSW_NB15_training-set.csv and UNSW_NB15_testing-set.csv
+python src/run.py --dataset synthetic --profile smoke --out results_smoke
+python src/make_report.py --results results_smoke
 ```
 
-**CSE-CIC-IDS2018 (script, about 2.9 GB):**
+If the smoke test ends with `Wrote tables and figures to results_smoke/report`, the installation works.
+For the exact versions used in the paper, install `requirements_frozen.txt` instead.
+
+### Reproduce the paper
 
 ```powershell
-python scripts/download_cse2018.py --out data/cse-cic-ids2018
+# one dataset (10-30 min with the quick profile)
+python src/run.py --dataset unsw-nb15 --data-dir data/unsw-nb15 --profile quick --out results_quick
+
+# everything, full profile (overnight), then tables and figures
+.\scripts\run_all.ps1 -RunProfile full -Out results_full      # Windows
+bash scripts/run_all.sh full results_full                      # Linux / macOS
 ```
 
-This fetches 9 of the 10 daily files from the dataset's public AWS bucket over plain HTTPS (no AWS
-account needed). Add `--all` to also fetch the 4 GB `Thuesday-20-02-2018` file (DDoS-LOIC attacks) for
-the final paper run.
+Use `--models rf,xgb` to run a subset and `--skip traffic,modelseed` to skip the slowest steps while
+experimenting. All settings (sample sizes, budgets, attacker-controllable features) are in
+[`configs/config.yaml`](configs/config.yaml). Step-by-step instructions, timings and troubleshooting are in
+[docs/SETUP.md](docs/SETUP.md).
 
-**CIC-IDS2017 (manual, about 230 MB zipped):**
+## Datasets
 
-1. Open <https://www.unb.ca/cic/datasets/ids-2017.html> and click *Download this dataset*
-   (it leads to <http://cicresearch.ca/CICDataset/CIC-IDS-2017/>).
-2. Download **MachineLearningCSV.zip** (not the PCAPs).
-3. Extract the 8 `*.pcap_ISCX.csv` files into `data\cic-ids2017\`.
+The datasets are not redistributed here. Put the CSV files in this layout (sub-folders are searched):
 
-**UNSW-NB15 (manual, about 100 MB):**
-
-1. Open <https://research.unsw.edu.au/projects/unsw-nb15-dataset> and follow the download link
-   (a SharePoint folder).
-2. In the folder with the training and testing sets, download **UNSW_NB15_training-set.csv** and
-   **UNSW_NB15_testing-set.csv**.
-3. Put both in `data\unsw-nb15\`.
-
-The dataset licences ask you to cite their papers; the citations are in the paper's reference list.
-
-### Step 6. Quick run (about 10-30 minutes per dataset)
-
-Run one dataset at a time first, so a problem shows up early:
-
-```powershell
-python src/run.py --dataset unsw-nb15       --data-dir data/unsw-nb15       --profile quick --out results_quick
-python src/run.py --dataset cse-cic-ids2018 --data-dir data/cse-cic-ids2018 --profile quick --out results_quick
-python src/run.py --dataset cic-ids2017     --data-dir data/cic-ids2017     --profile quick --out results_quick
-python src/make_report.py --results results_quick
+```
+data/
+  cic-ids2017/        8 CSV files from MachineLearningCSV.zip
+  cse-cic-ids2018/    *_TrafficForML_CICFlowMeter.csv files
+  unsw-nb15/          UNSW_NB15_training-set.csv, UNSW_NB15_testing-set.csv
 ```
 
-Measured on a 4-core cloud machine (no GPU) with 3 of the 2018 files: loading took 10 s and the
-Random Forest block about 6 minutes (KernelSHAP 0.14 s per alert, LIME 0.06 s, TreeSHAP 0.04 s).
-A typical laptop is 1.5-3 times slower. The traffic-manipulation step is the slowest part; skip it
-while experimenting with `--skip traffic`.
+| Dataset | Source | How to get it |
+| --- | --- | --- |
+| CIC-IDS2017 | [Canadian Institute for Cybersecurity](https://www.unb.ca/cic/datasets/ids-2017.html) | manual download of `MachineLearningCSV.zip` (≈230 MB) |
+| CSE-CIC-IDS2018 | [CSE / CIC on AWS](https://www.unb.ca/cic/datasets/ids-2018.html) | `python scripts/download_cse2018.py --out data/cse-cic-ids2018` (≈2.9 GB; `--all` adds the 4 GB DDoS-LOIC day) |
+| UNSW-NB15 | [UNSW Canberra](https://research.unsw.edu.au/projects/unsw-nb15-dataset) | manual download of the training and testing sets (≈100 MB) |
 
-### Step 7. Full run for the paper (overnight)
+Please cite the original dataset papers when you use them (see the paper's references).
 
-```powershell
-.\scripts\run_all.ps1 -RunProfile full -Out results_full
-```
+## Results
 
-Expect roughly 2-6 hours per dataset on a laptop. Tips:
+The full run (3 datasets × 3 detectors) took about 17 hours on a laptop (Intel i7-1185G7, 16 GB RAM,
+Windows 11, no GPU) with Python 3.12, shap 0.54.1, lime 0.2.0.1, scikit-learn 1.10.0 and xgboost 3.4.1
+(`requirements_frozen.txt`). Run logs are included (`results_full-*.log`), and
+[`pilot_results_cse2018_quick/`](pilot_results_cse2018_quick/) shows the exact table and figure format the
+report script writes. `python src/make_report.py --results <folder>` produces:
 
-- Plug in the laptop and set *Power mode* to *Best performance*; disable sleep
-  (*Settings > System > Power > Screen and sleep > Never*) for the night.
-- You can split work across nights: `--models rf,xgb` one night, `--models mlp` the next.
-  Each detector writes its own `results\<dataset>\<model>\results.json`, and the report merges them.
-- If a run stops, rerun only the missing dataset/model; finished ones are kept.
-
-### Step 8. Fill the paper
-
-`python src/make_report.py --results results_full` writes `results_full\report\`:
-
-| File | Goes into the paper |
+| File | Content |
 | --- | --- |
-| `tables.md` / `tables.tex` | Tables 2-7 (Markdown for Word/Docs, LaTeX for Overleaf) |
-| `table_*.csv` | the same tables for Excel |
-| `fig_deletion_curves.pdf` | Figure 1 (faithfulness) |
-| `fig_stability_by_family.pdf` | Figure 2 (stability per attack family) |
-| `fig_traffic_manipulation.pdf` | Figure 3 (manipulation success vs budget) |
+| `report/tables.md`, `report/tables.tex`, `report/table_*.csv` | Tables 2–7 (performance, stability, agreement, faithfulness, scaffolding, traffic manipulation) |
+| `report/fig_deletion_curves.pdf` | Figure 1, faithfulness |
+| `report/fig_stability_by_family.pdf` | Figure 2, stability per attack family |
+| `report/fig_traffic_manipulation.pdf` | Figure 3, explanation-shifting success vs budget |
 
-Then replace every `[RESULT: ...]` and `[FILL: ...]` placeholder in the draft with the numbers from
-these tables. Record your hardware and library versions for Section 4:
-
-```powershell
-pip freeze > results_full\environment.txt
-Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores
-```
-
----
-
-## Configuration
-
-All settings live in `configs/config.yaml`:
-
-- `profiles.smoke | quick | full`: sample sizes, number of alerts, repeats, KernelSHAP/LIME budgets,
-  attack budgets.
-- `datasets.<name>.mutable_patterns`: which features the attacker may increase in the traffic
-  manipulation (forward-direction sizes, counts and timings). Matching is case-insensitive substring.
-- `drop_ports: true` removes destination ports (a known shortcut feature).
-
-## Troubleshooting
-
-| Problem | Fix |
-| --- | --- |
-| `MemoryError` or the PC freezes while loading | lower `read_fraction` and `max_rows` in the profile you use |
-| `pip install shap` tries to compile and fails | use Python 3.11 or 3.12 (ready-made wheels), then `pip install -r requirements.txt` again |
-| `No CSV files found under data/...` | check the folder names in Step 5; `--data-dir` must point to the folder holding the CSVs |
-| Run is too slow | `--skip traffic,modelseed` while experimenting; reduce `n_explain`, `kernel_nsamples` |
-| MLP traffic manipulation is slow | it uses KernelSHAP; reduce `attack_n_mlp` |
-| Different numbers on another PC | small differences come from library versions and multithreading; keep `seed: 42` and report versions |
-
-## Project layout
+## Repository layout
 
 ```
-configs/config.yaml        all experiment settings
-src/data.py                loading, cleaning, de-duplication, stratified sampling
-src/models.py              RF, XGBoost, MLP; evaluation
-src/explainers.py          TreeSHAP, KernelSHAP, LIME wrappers (attack-class attributions)
-src/metrics.py             stability, agreement, faithfulness, robustness metrics
-src/attacks.py             scaffolding attack and explanation-shifting traffic manipulation
-src/run.py                 runs the whole study for one dataset
-src/make_report.py         builds the paper tables and figures
-scripts/download_cse2018.py  downloads CSE-CIC-IDS2018 CSVs
-scripts/run_all.ps1 / .sh  runs all datasets, then the report
+configs/config.yaml          all experiment settings (smoke | quick | full profiles)
+src/data.py                  loading, cleaning, de-duplication, stratified sampling
+src/models.py                Random Forest, XGBoost, MLP; evaluation
+src/explainers.py            TreeSHAP, KernelSHAP, LIME wrappers (attack-class attributions)
+src/metrics.py               stability, agreement, faithfulness and robustness metrics
+src/attacks.py               scaffolding attack and explanation-shifting traffic manipulation
+src/run.py                   runs the whole study for one dataset
+src/make_report.py           builds the tables and figures
+scripts/download_cse2018.py  downloads CSE-CIC-IDS2018
+scripts/run_all.ps1 / .sh    runs all datasets, then the report
+docs/SETUP.md                detailed Windows-first guide and troubleshooting
 ```
 
-## Linux / macOS
+## Citation
 
-Same steps, with `python3 -m venv .venv`, `source .venv/bin/activate`, and
-`bash scripts/run_all.sh full results_full`.
+If you use this code or the reporting protocol, please cite:
+
+```bibtex
+@misc{fataki2026reliable,
+  title  = {How Reliable Are {SHAP} and {LIME} Explanations for Network Intrusion
+            Detection? Stability, Faithfulness and Manipulability},
+  author = {Fataki, Clement Amisi and Kasengedia Motumbe, Pierre},
+  year   = {2026},
+  note   = {Submitted to Computers \& Security},
+  url    = {https://github.com/clementclark/xai-ids-reliability}
+}
+```
+
+## Contact
+
+Clement Amisi Fataki · [clement.amisi@unikin.ac.cd](mailto:clement.amisi@unikin.ac.cd) ·
+[clementclark.github.io](https://clementclark.github.io). Issues and pull requests are welcome.
