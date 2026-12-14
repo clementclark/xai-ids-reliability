@@ -1,0 +1,98 @@
+# Experiment settings. "profiles" control cost; "datasets" hold dataset-specific settings.
+# smoke: 2-5 min sanity check (synthetic data). quick: ~30-60 min per dataset on a laptop.
+# full: the numbers for the paper (several hours per dataset; run overnight).
+profiles:
+  smoke:
+    seed: 42
+    top_k: 5
+    max_rows: 6000
+    min_per_family: 50
+    test_size: 0.3
+    read_fraction: 1.0
+    background_size: 30
+    n_explain: 20
+    repeats: 3
+    kernel_nsamples: 200
+    lime_num_samples: 500
+    lime_train_rows: 5000
+    deletion_steps: 10
+    n_robust: 10
+    noise_sigma: 0.05
+    noise_draws: 2
+    model_seeds: 2
+    n_hidden: 3
+    hidden_topk: 3
+    n_attack: 15
+    attack_eps: [0.1, 0.5]
+    attack_iters: 5
+    attack_batch: 8
+    attack_kernel_nsamples: 100
+    attack_n_mlp: 5
+  quick:
+    seed: 42
+    top_k: 5
+    max_rows: 40000
+    min_per_family: 200
+    test_size: 0.3
+    read_fraction: 0.1
+    background_size: 50
+    n_explain: 60
+    repeats: 3
+    kernel_nsamples: 500
+    lime_num_samples: 1000
+    lime_train_rows: 20000
+    deletion_steps: 15
+    n_robust: 30
+    noise_sigma: 0.05
+    noise_draws: 2
+    model_seeds: 2
+    n_hidden: 3
+    hidden_topk: 3
+    n_attack: 40
+    attack_eps: [0.05, 0.2, 0.5]
+    attack_iters: 10
+    attack_batch: 8
+    attack_kernel_nsamples: 200
+    attack_n_mlp: 10
+  full:
+    seed: 42
+    top_k: 5
+    max_rows: 150000
+    min_per_family: 500
+    test_size: 0.3
+    read_fraction: 0.25
+    background_size: 100
+    n_explain: 200
+    repeats: 5
+    kernel_nsamples: 1000
+    lime_num_samples: 2000
+    lime_train_rows: 50000
+    deletion_steps: 20
+    n_robust: 100
+    noise_sigma: 0.05
+    noise_draws: 3
+    model_seeds: 3
+    n_hidden: 3
+    hidden_topk: 3
+    n_attack: 100
+    attack_eps: [0.05, 0.1, 0.2, 0.5]
+    attack_iters: 20
+    attack_batch: 16
+    attack_kernel_nsamples: 500
+    attack_n_mlp: 25
+
+datasets:
+  # Features an attacker can inflate from its own side of the connection (forward direction,
+  # durations and inter-arrival times). Matching is case-insensitive substring matching.
+  cic-ids2017:
+    drop_ports: true
+    mutable_patterns: ["fwd", "flow duration", "flow iat", "subflow fwd", "init_win_bytes_forward", "total length of fwd"]
+  cse-cic-ids2018:
+    drop_ports: true
+    read_fraction: 0.03   # ~16M rows in total: 3% is read, then capped at max_rows
+    mutable_patterns: ["fwd", "flow duration", "flow iat", "subflow fwd", "init fwd win"]
+  unsw-nb15:
+    read_fraction: 1.0
+    mutable_patterns: ["sbytes", "spkts", "sload", "smean", "sinpkt", "sjit", "dur", "sttl", "swin"]
+  synthetic:
+    mutable_patterns: ["feat_0"]

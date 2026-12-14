@@ -1,0 +1,4 @@
+Dataset,Model,Hidden features,Fidelity to biased,Scaffold macro-F1,LIME hidden in top3 (honest->scaffold),KernelSHAP hidden in top3 (honest->scaffold),Real flows flagged OOD
+cse-cic-ids2018,MLP,"Fwd Seg Size Min, ECE Flag Cnt, RST Flag Cnt",1.0,0.9270706572817041,0.97 -> 0.00,0.85 -> 0.70,0.0011663750728984422
+cse-cic-ids2018,RF,"Fwd Seg Size Min, RST Flag Cnt, ECE Flag Cnt",1.0,0.9311010522739207,1.00 -> 0.05,0.88 -> 0.65,0.0011663750728984422
+cse-cic-ids2018,XGBoost,"Fwd Seg Size Min, RST Flag Cnt, Init Fwd Win Byts",1.0,0.9316676686578955,1.00 -> 0.00,0.97 -> 0.50,0.0011663750728984422

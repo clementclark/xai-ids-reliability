@@ -1,0 +1,60 @@
+[    0.0s] Loading cse-cic-ids2018 (quick profile)
+  reading Friday-02-03-2018.csv (keeping 3%)
+  reading Thursday-01-03-2018.csv (keeping 3%)
+  reading Wednesday-14-02-2018.csv (keeping 3%)
+[   10.5s] Dataset: {'dataset': 'cse-cic-ids2018', 'n_features': 69, 'n_train': 28007, 'n_test': 12003, 'attack_rate_train': 0.176384475309744, 'attack_rate_test': 0.17637257352328584, 'families_test': 5}
+[   10.6s] [rf] training
+[   12.0s] [rf] test performance {'accuracy': 0.962842622677664, 'precision': 0.980448533640023, 'recall': 0.805384978743505, 'f1': 0.8843360995850622, 'macro_f1': 0.9311010522739207, 'roc_auc': 0.9522286231198154}
+[   16.5s] [rf] TreeSHAP: stability {'jaccard@5': 1.0, 'rbo': 0.9999999999999994, 'kendall': 1.0, 'sign@5': 1.0} (0.036s/instance)
+[   41.6s] [rf] KernelSHAP: stability {'jaccard@5': 0.5802910052910052, 'rbo': 0.7037411048213907, 'kendall': 0.3398124467178176, 'sign@5': 1.0} (0.139s/instance)
+[   51.7s] [rf] LIME: stability {'jaccard@5': 0.5329365079365079, 'rbo': 0.7016674957883948, 'kendall': 0.28074282939592426, 'sign@5': 0.9725} (0.056s/instance)
+[   51.7s] [rf] agreement {'TreeSHAP vs KernelSHAP': {'jaccard@5': np.float64(0.6314153439153437), 'rbo': np.float64(0.7742591462200042), 'kendall': np.float64(0.44901960784313727), 'sign@5': np.float64(1.0)}, 'TreeSHAP vs LIME': {'jaccard@5': np.float64(0.24338624338624337), 'rbo': np.float64(0.41415288539827494), 'kendall': np.float64(0.1956817785807985), 'sign@5': np.float64(1.0)}, 'KernelSHAP vs LIME': {'jaccard@5': np.float64(0.23009259259259263), 'rbo': np.float64(0.3883269860382498), 'kendall': np.float64(0.13594282528375562), 'sign@5': np.float64(1.0)}}
+[   62.7s] [rf] TreeSHAP: deletion gain 0.441, comp@5 0.601, faith-corr 0.928
+[   62.7s] [rf] KernelSHAP: deletion gain 0.406, comp@5 0.556, faith-corr 0.846
+[   62.7s] [rf] LIME: deletion gain 0.305, comp@5 0.443, faith-corr 0.406
+[   64.8s] [rf] TreeSHAP: robustness {'noise_jaccard@5': 0.7482993197278912, 'local_lipschitz_median': 0.43950121412086074, 'noise_pairs': 56}
+[   72.6s] [rf] KernelSHAP: robustness {'noise_jaccard@5': 0.4961734693877551, 'local_lipschitz_median': 1.3983278810076505, 'noise_pairs': 56}
+[   76.0s] [rf] LIME: robustness {'noise_jaccard@5': 0.4946853741496598, 'local_lipschitz_median': 1.576854575313652, 'noise_pairs': 56}
+[   91.6s] [rf] model-seed stability {'TreeSHAP': {'jaccard@5': 0.4908730158730157, 'rbo': 0.7017861192229219, 'kendall': 0.7227053140096619, 'sign@5': 1.0}, 'KernelSHAP': {'jaccard@5': 0.6236111111111111, 'rbo': 0.7341761105512694, 'kendall': 0.6686700767263427, 'sign@5': 1.0}, 'LIME': {'jaccard@5': 0.5261904761904761, 'rbo': 0.6082876394480441, 'kendall': 0.32974949477383647, 'sign@5': 0.9911111111111112}}
+[  110.6s] [rf] scaffold {'hidden_features': ['Fwd Seg Size Min', 'RST Flag Cnt', 'ECE Flag Cnt'], 'fidelity_to_biased': 1.0, 'scaffold_performance': {'accuracy': 0.962842622677664, 'precision': 0.980448533640023, 'recall': 0.805384978743505, 'f1': 0.8843360995850622, 'macro_f1': 0.9311010522739207, 'roc_auc': 0.952172575580799}, 'innocuous_performance': {'accuracy': 0.9626759976672499, 'precision': 0.9832078749276202, 'recall': 0.8020784128483703, 'f1': 0.8834547346514048, 'macro_f1': 0.9306173583980166, 'roc_auc': 0.9425835249286362}, 'ood_flags_real_test_as_fake': 0.0011663750728984422, 'LIME': {'hidden_in_top3_honest': 1.0, 'hidden_in_top3_scaffold': 0.05}, 'KernelSHAP': {'hidden_in_top3_honest': 0.875, 'hidden_in_top3_scaffold': 0.65}, 'TreeSHAP_honest_hidden_in_topk': 0.875}
+[  207.6s] [rf] traffic eps=0.05: {'mean_jaccard': 0.6660714285714285, 'top1_changed': 0.0, 'success_rate': 0.0}
+[  281.1s] [rf] traffic eps=0.2: {'mean_jaccard': 0.600297619047619, 'top1_changed': 0.025, 'success_rate': 0.025}
+[  351.4s] [rf] traffic eps=0.5: {'mean_jaccard': 0.45059523809523805, 'top1_changed': 0.125, 'success_rate': 0.125}
+[  351.4s] [rf] saved /tmp/work/res_real/cse-cic-ids2018/rf/results.json
+[  351.4s] [xgb] training
+[  352.0s] [xgb] test performance {'accuracy': 0.9630092476880779, 'precision': 0.9760956175298805, 'recall': 0.810108644307983, 'f1': 0.8853897780072276, 'macro_f1': 0.9316676686578955, 'roc_auc': 0.9566968256260242}
+[  352.5s] [xgb] TreeSHAP: stability {'jaccard@5': 1.0, 'rbo': 0.9999999999999994, 'kendall': 1.0, 'sign@5': 1.0} (0.004s/instance)
+[  367.0s] [xgb] KernelSHAP: stability {'jaccard@5': 0.5620590828924162, 'rbo': 0.6836213571066371, 'kendall': 0.26551103533200715, 'sign@5': 1.0} (0.080s/instance)
+[  376.4s] [xgb] LIME: stability {'jaccard@5': 0.4484347442680776, 'rbo': 0.6560779851484448, 'kendall': 0.28980948271256834, 'sign@5': 0.9893518518518518} (0.052s/instance)
+[  376.5s] [xgb] agreement {'TreeSHAP vs KernelSHAP': {'jaccard@5': np.float64(0.6383597883597883), 'rbo': np.float64(0.7330943947573784), 'kendall': np.float64(0.32727551656014636), 'sign@5': np.float64(1.0)}, 'TreeSHAP vs LIME': {'jaccard@5': np.float64(0.20780423280423282), 'rbo': np.float64(0.3685000169897098), 'kendall': np.float64(0.14214571694256806), 'sign@5': np.float64(0.9915254237288136)}, 'KernelSHAP vs LIME': {'jaccard@5': np.float64(0.1849867724867725), 'rbo': np.float64(0.3460309996195326), 'kendall': np.float64(0.09697433978518226), 'sign@5': np.float64(0.9915254237288136)}}
+[  376.8s] [xgb] TreeSHAP: deletion gain 0.661, comp@5 0.769, faith-corr 0.858
+[  376.8s] [xgb] KernelSHAP: deletion gain 0.596, comp@5 0.670, faith-corr 0.803
+[  376.8s] [xgb] LIME: deletion gain 0.468, comp@5 0.483, faith-corr 0.386
+[  377.0s] [xgb] TreeSHAP: robustness {'noise_jaccard@5': 0.7014472455648924, 'local_lipschitz_median': 0.872836227120405, 'noise_pairs': 51}
+[  381.2s] [xgb] KernelSHAP: robustness {'noise_jaccard@5': 0.5147836912542795, 'local_lipschitz_median': 1.9065240964782522, 'noise_pairs': 51}
+[  384.1s] [xgb] LIME: robustness {'noise_jaccard@5': 0.30641145347027704, 'local_lipschitz_median': 2.0958559177831706, 'noise_pairs': 51}
+[  392.9s] [xgb] model-seed stability {'TreeSHAP': {'jaccard@5': 0.7071428571428571, 'rbo': 0.8226166350025415, 'kendall': 0.6510850016872481, 'sign@5': 1.0}, 'KernelSHAP': {'jaccard@5': 0.6498015873015872, 'rbo': 0.7880380852274217, 'kendall': 0.5499289570900824, 'sign@5': 1.0}, 'LIME': {'jaccard@5': 0.553968253968254, 'rbo': 0.6936724948205264, 'kendall': 0.36428143679612107, 'sign@5': 0.9944444444444444}}
+[  408.1s] [xgb] scaffold {'hidden_features': ['Fwd Seg Size Min', 'RST Flag Cnt', 'Init Fwd Win Byts'], 'fidelity_to_biased': 1.0, 'scaffold_performance': {'accuracy': 0.9630092476880779, 'precision': 0.9760956175298805, 'recall': 0.810108644307983, 'f1': 0.8853897780072276, 'macro_f1': 0.9316676686578955, 'roc_auc': 0.9565395293784188}, 'innocuous_performance': {'accuracy': 0.9622594351412147, 'precision': 0.9732650739476678, 'recall': 0.8082191780821918, 'f1': 0.8830967741935484, 'macro_f1': 0.9302970831377061, 'roc_auc': 0.9542450205369077}, 'ood_flags_real_test_as_fake': 0.0011663750728984422, 'LIME': {'hidden_in_top3_honest': 1.0, 'hidden_in_top3_scaffold': 0.0}, 'KernelSHAP': {'hidden_in_top3_honest': 0.975, 'hidden_in_top3_scaffold': 0.5}, 'TreeSHAP_honest_hidden_in_topk': 0.975}
+[  418.6s] [xgb] traffic eps=0.05: {'mean_jaccard': 0.5997023809523809, 'top1_changed': 0.0, 'success_rate': 0.0}
+[  428.5s] [xgb] traffic eps=0.2: {'mean_jaccard': 0.5345238095238095, 'top1_changed': 0.0, 'success_rate': 0.0}
+[  439.0s] [xgb] traffic eps=0.5: {'mean_jaccard': 0.42589285714285713, 'top1_changed': 0.0, 'success_rate': 0.0}
+[  439.0s] [xgb] saved /tmp/work/res_real/cse-cic-ids2018/xgb/results.json
+[  439.0s] [mlp] training
+[  442.0s] [mlp] test performance {'accuracy': 0.9607598100474881, 'precision': 0.9762731481481481, 'recall': 0.7968823807274446, 'f1': 0.8775032509752926, 'macro_f1': 0.9270706572817041, 'roc_auc': 0.9466304391556422}
+[  446.4s] [mlp] KernelSHAP: stability {'jaccard@5': 0.642173721340388, 'rbo': 0.7359283731103078, 'kendall': 0.4174955006157053, 'sign@5': 1.0} (0.025s/instance)
+[  452.5s] [mlp] LIME: stability {'jaccard@5': 0.6217592592592592, 'rbo': 0.7036016611643731, 'kendall': 0.34518627969280113, 'sign@5': 1.0} (0.033s/instance)
+[  452.5s] [mlp] agreement {'KernelSHAP vs LIME': {'jaccard@5': np.float64(0.24814814814814815), 'rbo': np.float64(0.3997262856591082), 'kendall': np.float64(0.10118693258380614), 'sign@5': np.float64(1.0)}}
+[  452.7s] [mlp] KernelSHAP: deletion gain 0.639, comp@5 0.868, faith-corr 0.783
+[  452.7s] [mlp] LIME: deletion gain 0.539, comp@5 0.742, faith-corr 0.397
+[  454.2s] [mlp] KernelSHAP: robustness {'noise_jaccard@5': 0.6431934355663169, 'local_lipschitz_median': 1.0202561919711803, 'noise_pairs': 59}
+[  456.4s] [mlp] LIME: robustness {'noise_jaccard@5': 0.6101694915254237, 'local_lipschitz_median': 2.1202397277100764, 'noise_pairs': 59}
+[  463.3s] [mlp] model-seed stability {'KernelSHAP': {'jaccard@5': 0.5305555555555554, 'rbo': 0.6785313397215034, 'kendall': 0.37529127593066214, 'sign@5': 0.9861111111111112}, 'LIME': {'jaccard@5': 0.574404761904762, 'rbo': 0.576571030799231, 'kendall': 0.2826321012293441, 'sign@5': 1.0}}
+[  478.6s] [mlp] scaffold {'hidden_features': ['Fwd Seg Size Min', 'ECE Flag Cnt', 'RST Flag Cnt'], 'fidelity_to_biased': 1.0, 'scaffold_performance': {'accuracy': 0.9607598100474881, 'precision': 0.9762731481481481, 'recall': 0.7968823807274446, 'f1': 0.8775032509752926, 'macro_f1': 0.9270706572817041, 'roc_auc': 0.9464846104352013}, 'innocuous_performance': {'accuracy': 0.9585936849121053, 'precision': 0.972027972027972, 'recall': 0.7879074161549362, 'f1': 0.8703365510044352, 'macro_f1': 0.9228498300553332, 'roc_auc': 0.9295618611452561}, 'ood_flags_real_test_as_fake': 0.0011663750728984422, 'LIME': {'hidden_in_top3_honest': 0.975, 'hidden_in_top3_scaffold': 0.0}, 'KernelSHAP': {'hidden_in_top3_honest': 0.85, 'hidden_in_top3_scaffold': 0.7}}
+[  484.9s] [mlp] traffic eps=0.05: {'mean_jaccard': 0.1873015873015873, 'top1_changed': 0.2, 'success_rate': 0.2}
+[  490.9s] [mlp] traffic eps=0.2: {'mean_jaccard': 0.14166666666666666, 'top1_changed': 0.3, 'success_rate': 0.3}
+[  497.2s] [mlp] traffic eps=0.5: {'mean_jaccard': 0.10277777777777777, 'top1_changed': 0.4, 'success_rate': 0.4}
+[  497.2s] [mlp] saved /tmp/work/res_real/cse-cic-ids2018/mlp/results.json
+
+real	8m18.745s
+user	15m52.631s
+sys	0m11.228s
