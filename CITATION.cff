@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this software, please cite the paper below."
 title: "How Reliable Are SHAP and LIME Explanations for Network Intrusion Detection? Stability, Faithfulness and Manipulability"
 authors:
   - family-names: Fataki
@@ -13,4 +13,21 @@ repository-code: "https://github.com/clementclark/xai-ids-reliability"
 url: "https://clementclark.github.io/publications/shap-lime-nids-reliability/"
 license: MIT
 date-released: 2026-12-14
+identifiers:
+  - type: doi
+    value: "10.48550/arXiv.2612.24426"
+    description: "arXiv preprint"
 keywords: [intrusion detection, explainable AI, SHAP, LIME, adversarial machine learning]
+preferred-citation:
+  type: article
+  title: "How Reliable Are SHAP and LIME Explanations for Network Intrusion Detection? Stability, Faithfulness and Manipulability"
+  authors:
+    - family-names: Fataki
+      given-names: Clement Amisi
+    - family-names: Kasengedia Motumbe
+      given-names: Pierre
+  year: 2026
+  doi: "10.48550/arXiv.2612.24426"
+  url: "https://arxiv.org/abs/2612.24426"
+  journal: "arXiv preprint"
+  notes: "arXiv:2612.24426 [cs.CR]. Submitted to Computers & Security."

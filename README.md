@@ -7,10 +7,12 @@
 
 ![Python 3.11 | 3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB)
 ![No GPU needed](https://img.shields.io/badge/GPU-not%20needed-success)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.24426-b31b1b)](https://arxiv.org/abs/2612.24426)
 ![Status: under review](https://img.shields.io/badge/paper-under%20review%20(Computers%20%26%20Security)-orange)
 
 [Paper page](https://clementclark.github.io/publications/shap-lime-nids-reliability/) ·
-arXiv (coming soon) ·
+[arXiv:2612.24426](https://arxiv.org/abs/2612.24426) ·
+[PDF](https://arxiv.org/pdf/2612.24426) ·
 [Detailed setup guide](docs/SETUP.md) ·
 [Cite](#citation)
 
@@ -154,8 +156,12 @@ If you use this code or the reporting protocol, please cite:
             Detection? Stability, Faithfulness and Manipulability},
   author = {Fataki, Clement Amisi and Kasengedia Motumbe, Pierre},
   year   = {2026},
-  note   = {Submitted to Computers \& Security},
-  url    = {https://github.com/clementclark/xai-ids-reliability}
+  eprint        = {2612.24426},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  doi    = {10.48550/arXiv.2612.24426},
+  url    = {https://arxiv.org/abs/2612.24426},
+  note   = {Submitted to Computers \& Security}
 }
 ```
 
